@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Selecciona una Receta</title>
+    <link rel="icon" href="{% static 'icons/capture.png' %}" type="image/png">
+    <link rel="stylesheet" href="{% static '/css/core/name_recipe.css' %}">
+</head>
+<header>
+    {% include 'components\navbar.html' %}
+</header>
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div class="loading-text" id="loadingText">Generando tu receta perfecta...</div>
+    </div>
+    <div class="container">
+        <h2>Selecciona una receta</h2>
+        <ul class="list-group">
+            {% for name in recipe_names %}
+                <li class="list-group-item">
+                    <button type="button" class="btn-link" onclick="selectRecipe('{{ name }}')">{{ name }}</button>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <form id="generate-recipe-form" action="{% url 'generate_recipe' %}" method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="selected_recipe" id="selected_recipe" value="">
+            <input type="hidden" name="image_url" value="{{ image_url }}">
+            <input type="hidden" name="ingredients" value="{{ ingredients|join:',' }}">
+            <input type="hidden" name="meal_type" value="{{ meal_type }}">
+        </form>
+        <button class="reload-button" onclick="location.reload();">Recargar Recetas</button>
+    </div>
+    
+    <script  src="{% static '/js/names_recipes.js' %}"></script>
+</body>
+</html>

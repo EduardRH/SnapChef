@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Usuario</title>
+    <link rel="stylesheet" href="{% static 'css/security/user_profile.css' %}">
+    <link rel="icon" href="{% static 'icons/profile.png' %}" type="image/png">
+    
+</head>
+<body>
+    <header>
+        {% include 'components/navbar.html' %}
+    </header>
+    <div class="wrapper">
+        <div class="left">
+            <img src="{{ user.avatar.image.url }}" alt="{{ user.avatar.avatar_name }}" width="150">
+            <div class="button">
+                <button id="chooseAvatarBtn">Elegir avatar</button>
+            </div>
+        </div>
+        <div class="right">
+            <div class="info">
+                <h3>Información</h3>
+                <div class="info_data">
+                     <div class="data">
+                        <h4>Correo Electrónico</h4>
+                        <p>{{ user.email }}</p> 
+                     </div>
+                </div>
+            </div>
+          
+            <div class="projects">
+                <h3>Recetas Favoritas</h3>
+                <div class="projects_data">
+                     <div class="data">
+                        <h4>Recientemente añadidas</h4>
+                            {% for recipe in recipes %}
+                                <p>{{ recipe.recipe_name }}</p>
+                            {% endfor %}
+                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="avatarModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Selecciona tu avatar</h2>
+        <div class="avatar-gallery">
+            {% for avatar in avatars %}
+                <div class="avatar-item">
+                    <img src="{{ avatar.image.url }}" alt="{{ avatar.avatar_name }}" width="100" onclick="selectAvatar('{{ avatar.image.url }}', '{{ avatar.id }}')">
+                    <p>{{ avatar.avatar_name }}</p>
+                </div>
+            {% endfor %}
+        </div>
+      </div>
+    </div>
+    <script>
+        var updateAvatarUrl = "{% url 'update_avatar_user' %}";
+    </script>
+    <script src="https://kit.fontawesome.com/b99e675b6e.js"></script>
+    <script  src="{% static '/js/user_profile.js' %}"></script>
+
+</body>
+</html>

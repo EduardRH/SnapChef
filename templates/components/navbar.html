@@ -1,0 +1,33 @@
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Navbar</title>
+    <link rel="stylesheet" href="{% static 'css/components/navbar.css' %}">
+</head>
+<nav>
+    <div class="logo">
+        <a href="{% url 'home' %}"><img src="{% static 'images/titulo.png' %}" alt="Logo"></a>
+    </div>
+    <div class="toggle">
+        <span class="first"></span>
+        <span class="middle"></span>
+        <span class="last"></span>
+    </div>
+    <div class="navigation-bar">
+        <ul>
+            <li class="active"><a href="{% url 'home' %}">Inicio<span class="underline"></span></a></li>
+            {% if user.is_authenticated %}
+            <li><a href="{% url 'object_detect' %}">Subir foto<span class="underline"></span></a></li>
+            <li><a href="{% url 'favorite_recipes' %}">Recetas favoritas<span class="underline"></span></a></li>
+            <li><a href="{% url 'user_profile' %}">Mi perfil <span class="underline"></span></a></li>
+                {% if user.is_superuser %}
+                    <li><a href="{% url 'admin_dashboard' %}">Panel de Administración<span class="underline"></span></a></li>
+                {% endif %}
+            <li><a href="{% url 'logout' %}">Cerrar Sesión<span class="underline"></span></a></li>  
+            {% else %}
+            <li><a href="{% url 'login' %}">Iniciar Sesión<span class="underline"></span></a></li>
+            <li><a href="{% url 'signup' %}">Registrarse<span class="underline"></span></a></li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>

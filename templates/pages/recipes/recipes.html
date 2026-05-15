@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es" >
+<head>
+  <meta charset="UTF-8">
+  <title>Receta generada</title>
+  <link href="https://fonts.googleapis.com/css?family=Enriqueta|Questrial&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static '/css/core/recipe.css' %}">
+  <link rel="icon" href="{% static 'icons\recipe.png' %}" type="image/png">
+{% include 'components\navbar.html' %}
+</head>
+<body>  
+<div class="recipe-card">
+  <div id="recipe-card__cover" class="recipe-card__cover">
+    <div class="recipe-card__img">
+      {% if image_url %}
+    <img src="{{ image_url }}" alt="Imagen utilizada">
+    {% endif %}
+    </div>
+    <div class="recipe-card__cover-details">
+      <div id="recipe-card__info" class="recipe-card__info">
+        <div class="recipe-card__title">
+          <h1>{{recipe_name}}</h1>
+        </div>
+        <div>-----</div>
+        <div>-----</div>
+        <div class="recipe-card__description">
+          <p>{{ meal_type }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+    <div id="recipe-card__content-container" class="recipe-card__content-container">
+    <div class="recipe-card__actions">
+      <ul>
+        <li><a id="ingredientsTab" href="#" class="active">Ingredientes</a></li>
+        <li><a id="preparationsTab" href="#">Preparación</a></li>
+      </ul>
+    </div>
+    <div id="recipe-card__content--ingredients" class="recipe-card__content recipe-card__content--active">
+      <ul>
+        <span>Principal:</span>
+        {% if ingredients %}
+    <ul>
+        {% for ingredient in ingredients %}
+            <li>{{ ingredient }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+      </ul>
+    </div>
+    <div id="recipe-card__content--preparations" class="recipe-card__content">
+      <ul class="preparation-steps">
+        {% if recipe_steps %}
+            {% for step in recipe_steps %}
+                <li>{{ step }}</li>
+            {% endfor %}
+            <form method="post" action="{% url 'save_favorite_recipe' %}">
+                {% csrf_token %}
+                <input type="hidden" name="name_recipe" value="{{ recipe_name }}">
+                <input type="hidden" name="recipe" value="{{ recipe_steps|join:'\n' }}">
+                <input type="hidden" name="ingredients" value="{{ ingredients|join:',' }}">
+                <input type="hidden" name="image_url" value="{{ image_url }}">
+                <input type="hidden" name="meal_type" value="{{ meal_type }}">
+                
+                <button type="submit" class="btn btn-favorite">
+                  <i class="fas fa-heart"></i> Guardar en Favoritos
+              </button>
+            </form>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+  <script  src="{% static '/js/recipes.js' %}"></script>
+
+</body>
+</html>

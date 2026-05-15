@@ -1,0 +1,43 @@
+body {
+    background-color: #1a1a1a; 
+    font-family: 'Arial', sans-serif;
+}
+
+h1 {
+    color: #007bff; 
+}
+
+.form-container {
+    background-color: white; 
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.btn-outline-success {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+.btn-outline-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+.btn-outline-warning {
+    color: #ffc107;
+    border-color: #ffc107;
+}
+
+.btn-outline-warning:hover {
+    background-color: #e0a800;
+    color: white;
+    border-color: #d39e00;
+}
+
+.form-container a {
+    text-decoration: none;
+}

@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Recetas favoritas</title>
+  <link rel='stylesheet' href='https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css'>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="{% static '/css/core/favrecipes.css' %}">
+  <link rel="icon" href="{% static 'icons\favorito.png' %}" type="image/png">
+</head>
+<body>
+    <header>
+        {% include 'components/navbar.html' %}
+    </header>
+<ul class="grid">
+    {% for recipe in recipes %}
+    <li class="grid-item" style="background-image: url('{{ recipe.image.url }}');">
+        <div class="grid-title">
+            <p>{{ recipe.recipe_name  }}</p>
+        </div>
+        <div class="grid-details hidden">
+            <i class="fa fa-close absolute top right"></i>
+            <div class="recipe-image" style="background-image: url('{{ recipe.image.url }}');"></div>
+            <h2>{{ recipe.recipe_name }}</h2>
+            <p class="creation-date">Fecha de creación: {{ recipe.created_at }}</p>
+            <h3>Tipo de comida</h3>
+            <blockquote>{{ recipe.recipe_type }}</blockquote>
+            <h3>Ingredientes</h3>
+            <ul>
+                    <li>{{ recipe.ingredients }}</li>
+            </ul>
+            <h3>Pasos</h3>
+            <ul>
+                {% for step in recipe.steps %}
+                    <ul>{{ step }}</ul>
+                {% endfor %}
+            </ul>
+            <form method="post" action="{% url 'delete_favorite_recipe' recipe.id %}">
+                {% csrf_token %}
+                <button type="submit" class="delete-btn">
+                    <i class="fas fa-trash-alt"></i> Eliminar
+                </button>
+            </form>
+        </div>
+    </li>
+    {% empty %}
+    <p class="no-recipes-message">Aún no has agregado recetas favoritas!.</p>
+    {% endfor %}
+</ul>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script>
+<script src="{% static 'js\favrecipes.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapChef - Login</title>
+    <link rel="stylesheet" href="{% static '/css/security/login.css' %}">
+    <link rel="icon" href="{% static 'icons\logo.png' %}" type="image/png">
+</head>
+<body>
+    
+    <div class="container">
+        <div class="left-panel">
+            <img src="/static/images/snapchef-logo.png" alt="SnapChef Logo">
+        </div>
+        <div class="right-panel">
+            <div class="form-container">
+                <h2>Login</h2>
+                {% if messages %}
+                    <div class="messages">
+                        {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ form.non_field_errors }}
+                    
+                    <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+                    <input type="password" id="password" name="password" required>
+
+                    <button type="submit">Iniciar sesión</button>
+                </form>
+                <p>¿Has olvidado tu contraseña? <a href="{% url 'password_reset_request' %}">Recuperar</a></p>
+                <p>- O -</p>
+                <a href="{% url 'signup' %}" class="custom-link">Registrarse</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

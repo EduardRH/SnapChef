@@ -1,0 +1,39 @@
+.hero {
+    background-size: cover;
+    background-position: center;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+.hero h1 {
+    font-size: 3rem;
+}
+.features .card {
+    border: none;
+    transition: transform 0.3s;
+}
+.features .card:hover {
+    transform: scale(1.05);
+}
+body{
+    background-color: #1a1a1a;
+    color:white
+}
+.custom-text-color {
+    color: white !important;
+}
+
+.text-white {
+    color: #ffffff !important;
+}
+.search-form {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.search-input {
+    height: 30px; 
+    font-size: 14px; 
+}
